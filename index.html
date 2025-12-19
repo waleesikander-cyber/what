@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080808;
+            --text: #F2F0E9;
+            --accent: #3D0A06;
+            --serif: 'Cormorant Garamond', serif;
+            --mono: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--serif);
+            overflow-x: hidden;
+            transition: background-color 1.5s ease;
+        }
+
+        /* Custom Cursor - The Entity */
+        #cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--text);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+
+        #cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--text);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0.3;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10vw;
+            position: relative;
+        }
+
+        /* 1. ENTRY */
+        #threshold {
+            height: 100vh;
+            text-align: center;
+        }
+
+        .pulse-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            animation: breathe 4s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        /* 2. ACKNOWLEDGEMENT */
+        #observer {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* 3. CONTENT REVEAL */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease;
+            max-width: 600px;
+            line-height: 1.6;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 4. THE INTERRUPTION */
+        .glitch-trigger {
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .interruption-mode {
+            background-color: var(--accent) !important;
+            font-family: var(--mono) !important;
+            color: #000 !important;
+        }
+
+        /* 5. CORE MESSAGE */
+        .manifesto {
+            font-size: 2rem;
+            line-height: 1.2;
+            text-align: justify;
+            max-width: 800px;
+        }
+
+        .secret-hover {
+            color: transparent;
+            text-shadow: 0 0 15px var(--text);
+            transition: all 0.5s ease;
+        }
+
+        .secret-hover:hover {
+            color: var(--text);
+            text-shadow: none;
+        }
+
+        /* 7. CTA */
+        .cta-container {
+            margin-top: 5vh;
+        }
+
+        .cta {
+            border-bottom: 1px solid var(--text);
+            padding-bottom: 5px;
+            text-decoration: none;
+            color: inherit;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            transition: opacity 0.3s;
+        }
+
+        .cta:hover { opacity: 0.5; }
+
+        /* ANIMATIONS */
+        @keyframes breathe {
+            0%, 100% { opacity: 0.2; transform: scale(0.98); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- 1. ENTRY MOMENT -->
+    <section id="threshold">
+        <p class="pulse-text" id="greeting">You weren't meant to find this.</p>
+    </section>
+
+    <!-- 2. ACKNOWLEDGEMENT -->
+    <section id="observer-gate">
+        <p id="observer">I CAN SEE YOU SEARCHING.</p>
+    </section>
+
+    <!-- 3. CONTENT REVEAL -->
+    <section>
+        <div class="reveal-text">Everything here is intentional. Every pause is a question.</div>
+        <div class="reveal-text">You are scrolling through a mind that has been folded a thousand times.</div>
+        <div class="reveal-text">The digital world is loud. We prefer the static.</div>
+    </section>
+
+    <!-- 4. THE INTERRUPTION -->
+    <section id="glitch-zone" class="glitch-trigger">
+        <h2 style="font-family: var(--mono); letter-spacing: -2px;">MOST PEOPLE LEAVE HERE.</h2>
+        <p style="margin-top: 20px; font-size: 0.9rem;">(Are you like most people?)</p>
+    </section>
+
+    <!-- 5. CORE MESSAGE -->
+    <section>
+        <div class="manifesto">
+            We are building <span class="secret-hover">a sanctuary for the obsessed</span>. 
+            A place where time does not move linearly. 
+            You are currently being <span class="secret-hover">archived</span>. 
+            Do not look away from the screen until the light fades.
+        </div>
+    </section>
+
+    <!-- 7. NON-TRADITIONAL CTA -->
+    <section>
+        <div class="cta-container">
+            <a href="#" class="cta" id="stay-button">STAY</a>
+        </div>
+    </section>
+
+    <!-- 8. THE ENDING -->
+    <section style="min-height: 50vh; opacity: 0.5;">
+        <p style="font-size: 0.8rem; font-family: var(--mono);">
+            THIS ISN'T THE END. <br>YOU'LL COME BACK.
+        </p>
+    </section>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        const glitchZone = document.getElementById('glitch-zone');
+        const body = document.body;
+
+        // Mouse Movement
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 16 + 'px';
+                follower.style.top = e.clientY - 16 + 'px';
+            }, 50);
+        });
+
+        // Memory Logic
+        if (localStorage.getItem('visited')) {
+            document.getElementById('greeting').innerText = "You returned. Why?";
+        }
+        localStorage.setItem('visited', 'true');
+
+        // Scroll Reveal Observer
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger Interruption
+                    if (entry.target.id === 'glitch-zone') {
+                        body.classList.add('interruption-mode');
+                        cursor.style.background = "#000";
+                    } else {
+                        body.classList.remove('interruption-mode');
+                        cursor.style.background = "var(--text)";
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-text, #glitch-zone').forEach(el => observer.observe(el));
+
+        // Interaction: Clicking "STAY"
+        document.getElementById('stay-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            body.style.opacity = '0';
+            setTimeout(() => {
+                alert("You've been recorded.");
+                location.reload();
+            }, 2000);
+        });
+
+        // The "Watcher" logic
+        let scrollCount = 0;
+        window.addEventListener('scroll', () => {
+            scrollCount++;
+            if (scrollCount % 100 === 0) {
+                const observerText = document.getElementById('observer');
+                const messages = [
+                    "I SEE YOU SCROLLING.",
+                    "YOU ARE LOOKING FOR SOMETHING.",
+                    "YOU WON'T FIND IT EASILY.",
+                    "STILL HERE?"
+                ];
+                observerText.innerText = messages[Math.floor(Math.random() * messages.length)];
+            }
+        });
+
+        // Prevent Right Click (Adding to the forbidden feeling)
+        document.addEventListener('contextmenu', event => {
+            event.preventDefault();
+            document.getElementById('observer').innerText = "DON'T TRY TO LOOK BEHIND THE CURTAIN.";
+        });
+    </script>
+</body>
+</html>
